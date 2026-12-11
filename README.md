@@ -36,7 +36,8 @@ executada) e **Q** termina.
 | `Fabrica.*` | Classe principal com todos os métodos do enunciado e a simulação |
 | `XML.*` | Leitor de XML próprio (`XMLNo`, `XMLParser`) |
 | `Util.*` | Aleatórios, conversões, teclado sem bloqueio, vídeo |
-| `main.cpp` | Ciclo do simulador e menu |
+| `Simulador.*` | Classe `Simulador`: ciclo de simulação e menu (tecla M) |
+| `main.cpp` | Carrega o XML e arranca o `Simulador` |
 | `fabrica.xml` | Configuração de exemplo |
 
 ## Decisões de implementação
@@ -54,6 +55,10 @@ executada) e **Q** termina.
   depressa e de forma irregular (15–35 °C/h) e gasta mais 20 % quando está
   quente; o de indução aquece pouco (6–10 °C/h) e liga a ventilação a 5 °C da
   temperatura de aviso.
+- **Reação aos alertas por tipo de sensor**: cada sensor reimplementa
+  `Disparar_Aviso(Fabrica &)`; a `Fabrica` chama-o sem saber o tipo
+  (humidade desliga os vizinhos, fumo desliga tudo, luz mostra o vídeo de
+  regresso, míssil desliga a fábrica).
 - **Temperatura**: cada motor usa a sua `TEMPERATURA_AVISO` (AMARELO) e
   `TEMPERATURA_PARAGEM` (VERMELHO); se faltarem no XML, usam-se os intervalos
   globais de `<TEMPERATURAS>`.

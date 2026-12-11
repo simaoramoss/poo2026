@@ -3,9 +3,11 @@
  * @brief Implementacao da classe SensorFumo.
  */
 #include "SensorFumo.h"
+#include "Fabrica.h"
 #include "Util.h"
 
 #include <cmath>
+#include <list>
 
 using namespace std;
 
@@ -24,4 +26,12 @@ void SensorFumo::Ler(double, double horas)
     if (Util::Acontece(0.005 * horas))
         v += 80.0;
     Set_Valor_Interno(Util::Limitar(v, 0.0, 100.0));
+}
+
+// Override: desliga todos os motores e mostra o video das saidas
+void SensorFumo::Disparar_Aviso(Fabrica &fab)
+{
+    list<Motor *> parados;
+    int n = fab.Aviso_Fumo(parados, fab.Get_Video_Fumo());
+    fab.Avisar_Gestor("Fumo: " + Util::Para_Texto(n) + " motores desligados.");
 }

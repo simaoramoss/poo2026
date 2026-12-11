@@ -3,7 +3,10 @@
  * @brief Implementacao da classe SensorMisseis.
  */
 #include "SensorMisseis.h"
+#include "Fabrica.h"
 #include "Util.h"
+
+#include <list>
 
 using namespace std;
 
@@ -19,4 +22,11 @@ void SensorMisseis::Ler(double, double horas)
 {
     // 0 = ceu limpo; 1 = missil detetado (acontecimento muito raro)
     Set_Valor_Interno(Util::Acontece(0.001 * horas) ? 1.0 : 0.0);
+}
+
+// Override: mostra o video dos abrigos e desliga a fabrica
+void SensorMisseis::Disparar_Aviso(Fabrica &fab)
+{
+    fab.Avisar_Gestor("Missil: fabrica vai ser desligada.");
+    fab.Aviso_Missel(fab.Get_Video_Missel());
 }

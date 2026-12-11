@@ -19,6 +19,8 @@ public:
               double _prob_avaria, double _x, double _y);
     virtual ~SensorLuz();
     virtual std::string Tipo() const { return "LUZ"; }
+    /** @brief Reacao da fabrica ao alerta deste sensor. */
+    virtual void Disparar_Aviso(Fabrica &fab);
 };
 
 #endif

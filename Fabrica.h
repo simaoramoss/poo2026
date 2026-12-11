@@ -64,7 +64,6 @@ class Fabrica {
     void Libertar_Dispositivos();
     void Ler_Configuracao(const XMLNo *raiz);
     void Carregar_No(const XMLNo *no, int &n_ok, int &n_erros);
-    void Avisar_Gestor(const std::string &msg);
     bool Aberta() const;
     void Abrir();
     void Fechar();
@@ -177,6 +176,14 @@ public:
     void Listagem_HTML(std::string fich_html);
 
     // ---- simulacao e apoio ao menu ----
+
+    /** @brief Envia um aviso ao gestor (mostra-o e guarda-o no historico). */
+    void Avisar_Gestor(const std::string &msg);
+
+    /** @brief Videos configurados no XML (usados pelas reacoes dos sensores). */
+    const std::string &Get_Video_Fumo() const { return video_fumo; }
+    const std::string &Get_Video_Luz() const { return video_luz; }
+    const std::string &Get_Video_Missel() const { return video_missel; }
 
     /** @brief Avanca a simulacao @p min minutos (horario, motores, sensores e avisos). */
     void Simular_Passo(int min);

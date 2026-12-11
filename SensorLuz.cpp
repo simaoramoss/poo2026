@@ -3,9 +3,11 @@
  * @brief Implementacao da classe SensorLuz.
  */
 #include "SensorLuz.h"
+#include "Fabrica.h"
 #include "Util.h"
 
 #include <cmath>
+#include <list>
 
 using namespace std;
 
@@ -24,4 +26,10 @@ void SensorLuz::Ler(double hora, double)
     if (hora > 6.0 && hora < 20.0)
         luz = 100.0 * sin(3.14159265358979 * (hora - 6.0) / 14.0);
     Set_Valor_Interno(Util::Limitar(luz + Util::Aleatorio(-2.0, 2.0), 0.0, 100.0));
+}
+
+// Override: mostra o video de bom regresso a casa
+void SensorLuz::Disparar_Aviso(Fabrica &fab)
+{
+    fab.Aviso_Luz(fab.Get_Video_Luz());
 }

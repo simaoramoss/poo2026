@@ -650,44 +650,26 @@ void Fabrica::Simular_Motores(double horas)
 
 void Fabrica::Simular_Sensores(double horas)
 {
-    bool humidade = false, fumo = false, luz = false, missel = false;
     double hora = minutos / 60.0;
+    list<Sensor *> novos_alertas;
     for (list<Sensor *>::iterator it = sensores.begin(); it != sensores.end(); ++it) {
         Sensor *s = *it;
         string quem = "Sensor " + Util::Para_Texto(s->Get_ID()) + " de " + s->Tipo() + " (" +
                       s->Get_Marca() + ")";
         if (s->Simular(hora, horas))
             Avisar_Gestor(quem + " AVARIOU.");
-        if (!s->Novo_Alerta())
-            continue;
-        Avisar_Gestor(quem + " em alerta: valor " + Util::Para_Texto(s->Get_Valor(), 1) + ".");
-        string tipo = s->Tipo();
-        if (tipo == "HUMIDADE")
-            humidade = true;
-        else if (tipo == "FUMO")
-            fumo = true;
-        else if (tipo == "LUZ")
-            luz = true;
-        else if (tipo == "MISSEIS")
-            missel = true;
+        if (s->Novo_Alerta()) {
+            Avisar_Gestor(quem + " em alerta: valor " + Util::Para_Texto(s->Get_Valor(), 1) + ".");
+            novos_alertas.push_back(s);
+        }
     }
 
-    // as reacoes sao feitas depois de lidos todos os sensores
-    list<Motor *> parados;
-    if (humidade) {
-        int n = Aviso_Humidade(parados);
-        Avisar_Gestor("Humidade: " + Util::Para_Texto(n) + " motores desligados na vizinhanca.");
-    }
-    if (fumo) {
-        parados.clear();
-        int n = Aviso_Fumo(parados, video_fumo);
-        Avisar_Gestor("Fumo: " + Util::Para_Texto(n) + " motores desligados.");
-    }
-    if (luz)
-        Aviso_Luz(video_luz);
-    if (missel) {
-        Avisar_Gestor("Missil: fabrica vai ser desligada.");
-        Aviso_Missel(video_missel);
+    // as reacoes sao feitas depois de lidos todos os sensores.
+    // Disparar_Aviso e virtual: cada tipo de sensor sabe como a fabrica deve reagir
+    for (list<Sensor *>::iterator it = novos_alertas.begin(); it != novos_alertas.end(); ++it) {
+        if (desligada) // um missil ja desligou a fabrica: nao ha mais reacoes
+            break;
+        (*it)->Disparar_Aviso(*this);
     }
 }
 

@@ -3,7 +3,10 @@
  * @brief Implementacao da classe SensorHumidade.
  */
 #include "SensorHumidade.h"
+#include "Fabrica.h"
 #include "Util.h"
+
+#include <list>
 
 using namespace std;
 
@@ -23,4 +26,12 @@ void SensorHumidade::Ler(double, double horas)
     if (Util::Acontece(0.01 * horas))
         v += 45.0;
     Set_Valor_Interno(Util::Limitar(v, 0.0, 100.0));
+}
+
+// Override: desliga os motores na vizinhanca dos sensores de humidade em alerta
+void SensorHumidade::Disparar_Aviso(Fabrica &fab)
+{
+    list<Motor *> parados;
+    int n = fab.Aviso_Humidade(parados);
+    fab.Avisar_Gestor("Humidade: " + Util::Para_Texto(n) + " motores desligados na vizinhanca.");
 }

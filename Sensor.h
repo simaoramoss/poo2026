@@ -7,6 +7,8 @@
 
 #include "Dispositivo.h"
 
+class Fabrica; // declaracao antecipada (Fabrica.h ja inclui Sensor.h)
+
 /**
  * @class Sensor
  * @brief SENSOR (ID, MARCA, VALOR, PROBABILIDADE_AVARIA).
@@ -57,6 +59,15 @@ public:
      * @return true se o sensor avariou neste passo.
      */
     bool Simular(double hora, double horas);
+
+    /**
+     * @brief Reacao da fabrica quando este sensor entra em alerta.
+     *
+     * Cada tipo de sensor reimplementa: humidade desliga os motores vizinhos,
+     * fumo desliga todos, luz passa o video de regresso a casa e missil desliga
+     * a fabrica.
+     */
+    virtual void Disparar_Aviso(Fabrica &fab) = 0;
 
     /** @brief Manutencao: repara o sensor e repoe uma leitura normal. */
     virtual void Manutencao();
