@@ -51,34 +51,4 @@ public:
     static User *Criar(const std::string &tipo, int id, const std::string &nome);
 };
 
-/** @brief Administrador: ADD, REMOVER, LISTAR, RUN, MANUTENCAO. */
-class Admin : public User {
-public:
-    Admin(int _id, const std::string &_nome);
-    virtual ~Admin();
-    virtual std::string Tipo() const { return "ADMIN"; }
-    virtual bool Pode(PERMISSAO p) const;
-    virtual int Nivel() const { return 3; }
-};
-
-/** @brief Utilizador normal: ADD, LISTAR, RUN, MANUTENCAO. */
-class Normal : public User {
-public:
-    Normal(int _id, const std::string &_nome);
-    virtual ~Normal();
-    virtual std::string Tipo() const { return "NORMAL"; }
-    virtual bool Pode(PERMISSAO p) const;
-    virtual int Nivel() const { return 2; }
-};
-
-/** @brief Visitante: apenas LISTAR. */
-class Visitante : public User {
-public:
-    Visitante(int _id, const std::string &_nome);
-    virtual ~Visitante();
-    virtual std::string Tipo() const { return "VISITANTE"; }
-    virtual bool Pode(PERMISSAO p) const;
-    virtual int Nivel() const { return 1; }
-};
-
 #endif

@@ -3,15 +3,16 @@
  * @brief Implementacao dos utilizadores.
  */
 #include "User.h"
+#include "Admin.h"
+#include "Normal.h"
 #include "Util.h"
+#include "Visitante.h"
 
 using namespace std;
 
-// Construtor e destrutor da classe base
 User::User(int _id, const string &_nome) : id(_id), nome(_nome) {}
 User::~User() {}
 
-// Escreve "USER id [TIPO] nome"
 void User::Mostrar(ostream &f) const
 {
     f << "USER " << id << " [" << Tipo() << "] " << nome;
@@ -28,27 +29,4 @@ User *User::Criar(const string &tipo, int id, const string &nome)
     if (t == "VISITANTE")
         return new Visitante(id, nome);
     return NULL;
-}
-
-Admin::Admin(int _id, const string &_nome) : User(_id, _nome) {}
-Admin::~Admin() {}
-bool Admin::Pode(PERMISSAO) const
-{
-    return true; // o administrador pode tudo
-}
-
-Normal::Normal(int _id, const string &_nome) : User(_id, _nome) {}
-Normal::~Normal() {}
-// Normal pode tudo menos remover
-bool Normal::Pode(PERMISSAO p) const
-{
-    return p != P_REMOVER;
-}
-
-Visitante::Visitante(int _id, const string &_nome) : User(_id, _nome) {}
-Visitante::~Visitante() {}
-// Visitante so pode listar
-bool Visitante::Pode(PERMISSAO p) const
-{
-    return p == P_LISTAR;
 }
